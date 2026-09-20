@@ -47,7 +47,12 @@ export default function TcMethodSection({ cfg, T, lang, brand }: P) {
   // fallbackهای برندآگاه: در پیش‌رندر (SSG) هنوز تنظیمات از دیتابیس نیامده،
   // پس هر پروژه باید با پیوندهای رسمیِ خودش رندر شود (نه پیوندهای پروژهٔ دیگر).
   const isFm = /فرزند|افرادی|afradikid|farzand/i.test(String(brand || ''));
-  const wa = contacts.whatsapp ? `https://wa.me/${digits(contacts.whatsapp)}` : (isFm ? 'https://wa.me/989104305561' : 'https://wa.me/989198305774');
+  // نرمال‌سازی شماره واتساپ: ۰۹۱۲… → ۹۸۹۱۲… (بدون صفر ابتدایی، با کد کشور)
+  const waRaw = digits(contacts.whatsapp);
+  const waNum = waRaw
+    ? (waRaw.startsWith('00') ? waRaw.slice(2) : waRaw.startsWith('0') ? `98${waRaw.slice(1)}` : waRaw)
+    : (isFm ? '989104305561' : '989198305774');
+  const wa = `https://wa.me/${waNum}`;
   const rRaw = String(contacts.rubika || '');
   const rubika = (rRaw && !/^\d+$/.test(digits(rRaw)))
     ? (rRaw.startsWith('http') ? rRaw : (rRaw.startsWith('rubika.ir') ? `https://${rRaw}` : `https://rubika.ir/${rRaw.replace(/^@/, '')}`))
