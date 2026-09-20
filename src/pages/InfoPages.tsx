@@ -24,6 +24,7 @@ import SecurePage from '../components/SecurePage';
 import { StoryHighlightsBar, LegacyStoryHighlightsBar } from '../components/StoryViewer';
 import type { Highlight } from '../components/StoryViewer';
 import ServicesSection from '../components/ServicesSection';
+import TcMethodSection from '../components/TcMethodSection';
 import { getMediaItemsForDestination, prioritizeRotatingExperienceVideo, toEducationMediaItem } from '../utils/mediaPlacement';
 import { loadRealViews, recordView, totalViews } from '../utils/eduViews';
 import { pushInPageHistoryState, replaceCurrentHistoryUrl } from '../utils/scrollRestoration';
@@ -417,6 +418,9 @@ export function AboutPage(){
      </div>
 
      <p style={{fontSize:15.5,color:T.mut,lineHeight:1.85,whiteSpace:"pre-wrap",marginBottom:20}}>{aboutText}</p>
+
+     {/* روش TC — بخش کامل (بعد از معرفی برند و قبل از تیم/تماس) */}
+     <TcMethodSection cfg={cfg} T={T} lang={lang} brand={siteBrand(cfg)} />
 
      {/* Story */}
      <div style={{background:T.card,border:`1px solid ${T.brd}`,borderRadius:20,padding:"22px 20px",marginBottom:24}}>
