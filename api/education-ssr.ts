@@ -73,8 +73,12 @@ export default async function handler(req: any, res: any) {
       return String(x?.id || '').toLowerCase() === key;
     });
     res.setHeader('Content-Type', 'text/html; charset=utf-8');
-    res.setHeader('Cache-Control', 'public, max-age=600, s-maxage=3600');
+    // کش لبهٔ ۳ ساعته + stale-while-revalidate: پاسخ ربات‌ها از لبهٔ ورسل سرو می‌شود تا مصرف CPU در حد چند دقیقه در ماه بماند.
+    // بازدیدکنندهٔ واقعی همیشه SPA را می‌بیند؛ این کش فقط برای رندر ربات‌هاست.
+    res.setHeader('Cache-Control', 'public, max-age=600, s-maxage=10800, stale-while-revalidate=86400');
     if (!item) {
+      // «یافت نشد» با کش کوتاه‌تر تا اگر بعداً مقاله‌ای با این اسلاگ ساخته شد، زودتر دیده شود
+      res.setHeader('Cache-Control', 'public, max-age=600, s-maxage=1800');
       res.status(404).send(`<!doctype html><html dir="rtl" lang="fa"><head><meta charset="utf-8"><title>محتوا یافت نشد | ${esc(brand)}</title><meta name="robots" content="noindex"><meta http-equiv="refresh" content="2;url=${SITE_BASE}/education"></head><body><p>این محتوا یافت نشد. <a href="${SITE_BASE}/education">بازگشت به آموزش‌ها</a></p></body></html>`);
       return;
     }

@@ -63,8 +63,9 @@ async function loadSettings(): Promise<Record<string, any>> {
 
 export default async function handler(_req: any, res: any) {
   res.setHeader('Content-Type', 'application/xml; charset=utf-8');
-  // بدون کشِ لبه (s-maxage=0): سایتمپ باید همیشه تازه و کامل باشد؛ هزینهٔ تولید ناچیز است (۱ فتچ داخلی)
-  res.setHeader('Cache-Control', 'public, max-age=600, s-maxage=0, must-revalidate');
+  // کش لبهٔ ۱۵ دقیقه‌ای + stale-while-revalidate: خزنده‌ها پاسخ فوری از لبه می‌گیرند و CPU مصرفی تقریباً صفر می‌شود.
+  // تغییرات محتوا حداکثر ~۱۵ دقیقه بعد در سایتمپ ظاهر می‌شوند؛ گوگل سایتمپ را روزی حدود یک‌بار می‌خواند، پس عملاً بی‌اثر است.
+  res.setHeader('Cache-Control', 'public, max-age=600, s-maxage=900, stale-while-revalidate=86400');
   try {
     const settings = await loadSettings();
     const today = new Date().toISOString().slice(0, 10);
