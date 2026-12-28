@@ -8,7 +8,7 @@ let cache={expiresAt:0,consultants:[],tabs:[],publicThemeMode:'auto'};
 function notFound(response,initialMode='auto'){
  response.statusCode=404;
  response.setHeader('Content-Type','text/html; charset=utf-8');
- response.setHeader('Cache-Control','public, max-age=0, s-maxage=60');
+ response.setHeader('Cache-Control','public, max-age=0, s-maxage=3600');
  response.setHeader('X-Robots-Tag','noindex, nofollow');
  response.end(renderNotFoundPage({brand:BRAND,supabaseUrl:SUPABASE_URL,initialMode}));
 }

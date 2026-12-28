@@ -9,7 +9,8 @@ const SUPABASE_URL = String(process.env.VITE_SUPABASE_URL || 'https://kkdrvexwzu
 export default function handler(request, response) {
   response.statusCode = 404;
   response.setHeader('Content-Type', 'text/html; charset=utf-8');
-  response.setHeader('Cache-Control', 'public, max-age=0, s-maxage=300');
+  // کش لبهٔ ۱ ساعته: این مسیر خروجی ثابت دارد و پروبِ مکرر ربات‌ها نباید تابع را اجرا کند
+  response.setHeader('Cache-Control', 'public, max-age=0, s-maxage=3600');
   response.setHeader('X-Robots-Tag', 'noindex, nofollow');
   response.end(renderNotFoundPage({ brand: BRAND, supabaseUrl: SUPABASE_URL, initialMode: 'auto' }));
 }
